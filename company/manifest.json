@@ -1,0 +1,15 @@
+{
+  "name": "AKSA AI Technologies Enterprise",
+  "short_name": "AKSA AI",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#00f3ff",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1087/1087815.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
