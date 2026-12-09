@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Fungsi helper untuk autentikasi dan pengecekan role
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    
+    function hasRole(role) {
+      return isAuthenticated() && getUserData().role == role;
+    }
+
+    function isSuperAdmin() {
+      return hasRole('superadmin');
+    }
+
+    function isDirektur() {
+      return hasRole('direktur');
+    }
+
+    function isManager() {
+      return hasRole('manager');
+    }
+
+    function isKaryawan() {
+      return hasRole('karyawan');
+    }
+
+    // Aturan untuk dokumen users/{uid}
+    match /users/{userId} {
+      // Pengguna yang belum login sama sekali tidak diizinkan membaca/menulis
+      allow read, write: if isAuthenticated() && (request.auth.uid == userId || isSuperAdmin());
+    }
+
+    // Aturan untuk CRM
+    match /crm/{document=**} {
+      allow read, write: if isAuthenticated() && (isSuperAdmin() || isDirektur() || isManager());
+    }
+
+    // Aturan untuk Proyek
+    match /projects/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (isSuperAdmin() || isManager());
+    }
+
+    // Aturan untuk Keuangan dan Laporan
+    match /finance/{document=**} {
+      allow read, write: if isAuthenticated() && (isSuperAdmin() || isDirektur());
+    }
+
+    match /invoices/{document=**} {
+      allow read, write: if isAuthenticated() && (isSuperAdmin() || isDirektur());
+    }
+
+    match /reports/{document=**} {
+      allow read: if isAuthenticated() && (isSuperAdmin() || isDirektur());
+      allow write: if isAuthenticated() && isSuperAdmin();
+    }
+
+    // Aturan untuk SDM & Karyawan
+    match /hr/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && isSuperAdmin();
+    }
+
+    // Aturan untuk Absensi
+    match /attendance/{document=**} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update, delete: if isAuthenticated() && (isSuperAdmin() || isManager());
+    }
+
+    // Aturan untuk Payroll
+    match /payroll/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && isSuperAdmin();
+    }
+
+    // Aturan untuk Produk & Sales
+    match /products/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (isSuperAdmin() || isManager());
+    }
+
+    match /sales/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (isSuperAdmin() || isManager());
+    }
+    
+    // Blokir akses default untuk semua dokumen lain
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
