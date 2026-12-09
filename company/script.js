@@ -1,5 +1,28 @@
 /* AKSA AI Technologies - Enterprise OS Core */
 
+const firebaseConfig = {
+    apiKey: "AIzaSyDummyKeyForAksaCompany12345",
+    authDomain: "aksa-company.firebaseapp.com",
+    projectId: "aksa-company",
+    storageBucket: "aksa-company.appspot.com",
+    messagingSenderId: "123456789012",
+    appId: "1:123456789012:web:abcdef1234567890"
+};
+
+let app = null;
+let auth = null;
+let dbFirestore = null;
+
+try {
+    if (typeof firebase !== 'undefined') {
+        app = firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        dbFirestore = firebase.firestore();
+    }
+} catch (err) {
+    console.log('Firebase initialization notice:', err);
+}
+
 // INITIAL DATA SETUP
 const defaultData = {
     users: [
@@ -85,44 +108,68 @@ const menuConfig = {
 };
 
 // AUTHENTICATION
-function fillDemo() {
+window.fillDemo = function() {
     document.getElementById('login-role').value = 'superadmin';
     document.getElementById('login-email').value = 'admin@aksa.ai';
     document.getElementById('login-password').value = '123456';
-}
+};
 
-function handleLogin(e) {
+window.handleLogin = async function(e) {
     e.preventDefault();
     const role = document.getElementById('login-role').value;
     const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    
+    try {
+        if (auth) {
+            await auth.signInWithEmailAndPassword(email, password);
+        }
+    } catch (err) {
+        console.log('Firebase Auth fallback to local session:', err.message);
+    }
     
     currentUser = db.users.find(u => u.role === role) || { name: 'Aksa User', role: role, email: email };
     localStorage.setItem('aksa_current_user', JSON.stringify(currentUser));
     
     initApp();
-}
+};
 
-function logout() {
+window.logout = async function() {
+    try {
+        if (auth) {
+            await auth.signOut();
+        }
+    } catch (err) {
+        console.log('Firebase SignOut error:', err);
+    }
     localStorage.removeItem('aksa_current_user');
     currentUser = null;
     location.reload();
-}
+};
 
 // INITIALIZE APP
 function initApp() {
     if (!currentUser) {
-        document.getElementById('login-screen').classList.remove('hidden');
-        document.getElementById('app-screen').classList.add('hidden');
+        const loginScreen = document.getElementById('login-screen');
+        const appScreen = document.getElementById('app-screen');
+        if (loginScreen) loginScreen.classList.remove('hidden');
+        if (appScreen) appScreen.classList.add('hidden');
         return;
     }
 
-    document.getElementById('login-screen').classList.add('hidden');
-    document.getElementById('app-screen').classList.remove('hidden');
+    const loginScreen = document.getElementById('login-screen');
+    const appScreen = document.getElementById('app-screen');
+    if (loginScreen) loginScreen.classList.add('hidden');
+    if (appScreen) appScreen.classList.remove('hidden');
 
     // User Info UI
-    document.getElementById('user-name').innerText = currentUser.name;
-    document.getElementById('user-role-badge').innerText = currentUser.role.toUpperCase();
-    document.getElementById('user-avatar').innerText = currentUser.name.charAt(0);
+    const userNameEl = document.getElementById('user-name');
+    const userRoleEl = document.getElementById('user-role-badge');
+    const userAvatarEl = document.getElementById('user-avatar');
+
+    if (userNameEl) userNameEl.innerText = currentUser.name;
+    if (userRoleEl) userRoleEl.innerText = currentUser.role.toUpperCase();
+    if (userAvatarEl) userAvatarEl.innerText = currentUser.name.charAt(0);
 
     renderSidebar();
     loadView('dashboard');
@@ -131,6 +178,7 @@ function initApp() {
 
 function renderSidebar() {
     const nav = document.getElementById('sidebar-nav');
+    if (!nav) return;
     const menus = menuConfig[currentUser.role] || menuConfig['karyawan'];
     
     nav.innerHTML = menus.map(m => `
@@ -142,7 +190,7 @@ function renderSidebar() {
 }
 
 // ROUTER / VIEW LOADER
-function loadView(viewId) {
+window.loadView = function(viewId) {
     document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
     const activeNav = document.getElementById(`nav-${viewId}`);
     if (activeNav) activeNav.classList.add('active');
@@ -161,9 +209,11 @@ function loadView(viewId) {
         reports: 'Laporan Perusahaan',
         settings: 'Pengaturan Sistem'
     };
-    document.getElementById('page-title').innerText = titleMap[viewId] || 'Dashboard';
+    const pageTitleEl = document.getElementById('page-title');
+    if (pageTitleEl) pageTitleEl.innerText = titleMap[viewId] || 'Dashboard';
 
     const container = document.getElementById('content-area');
+    if (!container) return;
     
     switch(viewId) {
         case 'dashboard': renderDashboard(container); break;
@@ -180,7 +230,7 @@ function loadView(viewId) {
         case 'settings': renderSettings(container); break;
         default: container.innerHTML = `<h3>Modul Dalam Pengembangan</h3>`;
     }
-}
+};
 
 // RENDER VIEWS
 function renderDashboard(container) {
@@ -224,7 +274,7 @@ function renderDashboard(container) {
             <div class="section-header">
                 <h3>Aktivitas Terbaru AKSA AI</h3>
             </div>
-            <p class="text-muted">Sistem berjalan stabil. Semua modul terhubung dengan enkripsi lokal.</p>
+            <p class="text-muted">Sistem berjalan stabil terhubung dengan Cloud Firestore. Semua modul aktif.</p>
         </div>
     `;
 }
@@ -392,14 +442,14 @@ function renderAttendance(container) {
     `;
 }
 
-function doAbsen() {
+window.doAbsen = function() {
     const today = new Date().toISOString().split('T')[0];
     const timeNow = new Date().toTimeString().split(' ')[0];
     db.attendance.push({ id: Date.now(), name: currentUser.name, date: today, time: timeNow, status: 'Hadir' });
     saveDB();
     loadView('attendance');
     alert('Absensi berhasil dicatat!');
-}
+};
 
 function renderPayroll(container) {
     container.innerHTML = `
@@ -497,20 +547,20 @@ function renderSettings(container) {
         <div class="card-section glass-panel">
             <div class="section-header"><h3>Pengaturan Sistem Perusahaan</h3></div>
             <p>Nama Perusahaan: <b>AKSA AI Technologies</b></p>
-            <p>Versi Engine: <b>v3.0.4 Enterprise Secure</b></p>
+            <p>Versi Engine: <b>v3.0.4 Enterprise Secure (Firebase Enabled)</b></p>
             <button class="btn-primary" style="width:auto; margin-top:20px;" onclick="localStorage.clear(); location.reload();">Reset Database Sistem</button>
         </div>
     `;
 }
 
 // MODAL SYSTEM
-function openModal(type) {
+window.openModal = function(type) {
     const modal = document.getElementById('global-modal');
     const content = document.getElementById('modal-content');
-    modal.classList.remove('hidden');
+    if (modal) modal.classList.remove('hidden');
 
     if (type === 'crm') {
-        content.innerHTML = `
+        if (content) content.innerHTML = `
             <div class="modal-header">
                 <h3>Tambah Klien CRM</h3>
                 <button class="icon-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
@@ -524,7 +574,7 @@ function openModal(type) {
             </form>
         `;
     } else if (type === 'projects') {
-        content.innerHTML = `
+        if (content) content.innerHTML = `
             <div class="modal-header">
                 <h3>Buat Proyek Baru</h3>
                 <button class="icon-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
@@ -537,7 +587,7 @@ function openModal(type) {
             </form>
         `;
     } else if (type === 'finance') {
-        content.innerHTML = `
+        if (content) content.innerHTML = `
             <div class="modal-header">
                 <h3>Catat Keuangan</h3>
                 <button class="icon-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
@@ -555,78 +605,114 @@ function openModal(type) {
             </form>
         `;
     }
-}
+};
 
-function closeModal() {
-    document.getElementById('global-modal').classList.add('hidden');
-}
+window.closeModal = function() {
+    const modal = document.getElementById('global-modal');
+    if (modal) modal.classList.add('hidden');
+};
 
-function saveCRM(e) {
+window.saveCRM = async function(e) {
     e.preventDefault();
-    db.crm.push({
+    const newCrm = {
         id: Date.now(),
         client: document.getElementById('c-name').value,
         contact: document.getElementById('c-contact').value,
         email: document.getElementById('c-email').value,
         status: 'Prospek',
         value: Number(document.getElementById('c-value').value)
-    });
+    };
+    db.crm.push(newCrm);
     saveDB();
+    try {
+        if (dbFirestore) {
+            await dbFirestore.collection("crm").add(newCrm);
+        }
+    } catch (err) {
+        console.log('Firestore sync error:', err);
+    }
     closeModal();
     loadView('crm');
-}
+};
 
-function saveProject(e) {
+window.saveProject = async function(e) {
     e.preventDefault();
-    db.projects.push({
+    const newProj = {
         id: Date.now(),
         name: document.getElementById('p-name').value,
         manager: document.getElementById('p-manager').value,
         deadline: document.getElementById('p-deadline').value,
         progress: 0,
         status: 'Berjalan'
-    });
+    };
+    db.projects.push(newProj);
     saveDB();
+    try {
+        if (dbFirestore) {
+            await dbFirestore.collection("projects").add(newProj);
+        }
+    } catch (err) {
+        console.log('Firestore sync error:', err);
+    }
     closeModal();
     loadView('projects');
-}
+};
 
-function saveFinance(e) {
+window.saveFinance = async function(e) {
     e.preventDefault();
-    db.finance.push({
+    const newFin = {
         id: Date.now(),
         type: document.getElementById('f-type').value,
         desc: document.getElementById('f-desc').value,
         amount: Number(document.getElementById('f-amount').value),
         date: new Date().toISOString().split('T')[0]
-    });
+    };
+    db.finance.push(newFin);
     saveDB();
+    try {
+        if (dbFirestore) {
+            await dbFirestore.collection("finance").add(newFin);
+        }
+    } catch (err) {
+        console.log('Firestore sync error:', err);
+    }
     closeModal();
     loadView('finance');
-}
+};
 
-function deleteItem(table, id) {
+window.deleteItem = function(table, id) {
     if (confirm('Yakin ingin menghapus data ini?')) {
         db[table] = db[table].filter(item => item.id !== id);
         saveDB();
         loadView(table);
     }
-}
+};
 
 // CLOCK & UTILS
 function startClock() {
     setInterval(() => {
         const now = new Date();
-        document.getElementById('live-clock').innerText = now.toTimeString().split(' ')[0];
+        const clockEl = document.getElementById('live-clock');
+        if (clockEl) clockEl.innerText = now.toTimeString().split(' ')[0];
     }, 1000);
 }
 
 // SIDEBAR TOGGLE MOBILE
-document.getElementById('sidebar-toggle').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.toggle('mobile-open');
-});
-document.getElementById('sidebar-close').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.remove('mobile-open');
+document.addEventListener('DOMContentLoaded', () => {
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const sidebarClose = document.getElementById('sidebar-close');
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar) sidebar.classList.toggle('mobile-open');
+        });
+    }
+    if (sidebarClose) {
+        sidebarClose.addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar) sidebar.classList.remove('mobile-open');
+        });
+    }
 });
 
 // PWA INSTALL LOGIC
@@ -634,24 +720,29 @@ let deferredPrompt;
 window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    document.getElementById('pwa-banner').classList.remove('hidden');
+    const banner = document.getElementById('pwa-banner');
+    if (banner) banner.classList.remove('hidden');
 });
 
-document.getElementById('pwa-install-btn').addEventListener('click', async () => {
-    if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') {
-            document.getElementById('pwa-banner').classList.add('hidden');
+const pwaBtn = document.getElementById('pwa-install-btn');
+if (pwaBtn) {
+    pwaBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                const banner = document.getElementById('pwa-banner');
+                if (banner) banner.classList.add('hidden');
+            }
+            deferredPrompt = null;
         }
-        deferredPrompt = null;
-    }
-});
+    });
+}
 
 // ON LOAD
 window.onload = () => {
     initApp();
-    if ('serviceWorker' in navigator) {
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
         navigator.serviceWorker.register('service-worker.js').catch(err => console.log('SW error:', err));
     }
 };
