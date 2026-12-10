@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Sembako Berkah - Sembako Modern & Lengkap</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fa-solid fa-store"></i>
+                <span>Sembako Berkah</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#products">Produk</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#contact">Kontak & Lokasi</a></li>
+                </ul>
+            </nav>
+            <a href="https://wa.me/6281234567890?text=Halo%20Toko%20Sembako%20Berkah,%20saya%20mau%20pesan..." class="btn-whatsapp-header" target="_blank">
+                <i class="fa-brands fa-whatsapp"><span>Pesan</span></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Belanja Sembako Mudah, Murah, dan Berkualitas</h1>
+            <p>Kebutuhan dapur harian Anda tersedia lengkap di sini. Antar cepat sampai ke rumah atau ambil di toko.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn btn-primary">Lihat Produk</a>
+                <a href="https://wa.me/6281234567890?text=Halo%20Toko%20Sembako%20Berkah,%20saya%20mau%20tanya%20produk." class="btn btn-whatsapp" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Chat WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="container py">
+        <div class="section-title">
+            <h2>Produk Unggulan Kami</h2>
+            <p>Pilihan sembako berkualitas dengan harga bersaing</p>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="beras">Beras & Tepung</button>
+            <button class="filter-btn" data-filter="minyak">Minyak & Gula</button>
+            <button class="filter-btn" data-filter="bumbu">Bumbu Dapur</button>
+        </div>
+
+        <!-- Grid Produk -->
+        <div class="product-grid">
+            <!-- Produk 1 -->
+            <div class="product-card" data-category="beras">
+                <div class="product-img">
+                    <i class="fa-solid fa-sack-xmark"></i>
+                </div>
+                <div class="product-info">
+                    <span class="category">Beras & Tepung</span>
+                    <h3>Beras Ramos Super 5kg</h3>
+                    <p class="price">Rp 65.000</p>
+                    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Beras%20Ramos%20Super%205kg%20(Rp%2065.000)" class="btn-buy" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> Beli via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="product-card" data-category="minyak">
+                <div class="product-img">
+                    <i class="fa-solid fa-bottle-droplet"></i>
+                </div>
+                <div class="product-info">
+                    <span class="category">Minyak & Gula</span>
+                    <h3>Minyak Goreng Bimoli 2L</h3>
+                    <p class="price">Rp 38.000</p>
+                    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Minyak%20Goreng%20Bimoli%202L%20(Rp%2038.000)" class="btn-buy" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> Beli via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="product-card" data-category="minyak">
+                <div class="product-img">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+                <div class="product-info">
+                    <span class="category">Minyak & Gula</span>
+                    <h3>Gula Pasir Putih 1kg</h3>
+                    <p class="price">Rp 16.500</p>
+                    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Gula%20Pasir%20Putih%201kg%20(Rp%2016.500)" class="btn-buy" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> Beli via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Produk 4 -->
+            <div class="product-card" data-category="bumbu">
+                <div class="product-img">
+                    <i class="fa-solid fa-jar"></i>
+                </div>
+                <div class="product-info">
+                    <span class="category">Bumbu Dapur</span>
+                    <h3>Telur Ayam Ras 1kg</h3>
+                    <p class="price">Rp 28.000</p>
+                    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Telur%20Ayam%20Ras%201kg%20(Rp%2028.000)" class="btn-buy" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> Beli via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Produk 5 -->
+            <div class="product-card" data-category="bumbu">
+                <div class="product-img">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+                <div class="product-info">
+                    <span class="category">Bumbu Dapur</span>
+                    <h3>Tepung Terigu Segitiga 1kg</h3>
+                    <p class="price">Rp 13.000</p>
+                    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Tepung%20Terigu%20Segitiga%201kg%20(Rp%2013.000)" class="btn-buy" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> Beli via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Produk 6 -->
+            <div class="product-card" data-category="bumbu">
+                <div class="product-img">
+                    <i class="fa-solid fa-pepper-hot"></i>
+                </div>
+                <div class="product-info">
+                    <span class="category">Bumbu Dapur</span>
+                    <h3>Gas Elpiji 3kg (Subsidi)</h3>
+                    <p class="price">Rp 21.000</p>
+                    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Gas%20Elpiji%203kg%20(Rp%2021.000)" class="btn-buy" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> Beli via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container about-content">
+            <div class="about-text">
+                <h2>Kenapa Belanja di Toko Sembako Berkah?</h2>
+                <p>Kami telah melayani ribuan rumah tangga dengan menyediakan produk-produk sembako segar, asli, dan harga yang bersahabat. Kepuasan dan kenyamanan pelanggan adalah prioritas kami.</p>
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-check"></i> Produk Selalu Baru & Berkualitas</li>
+                    <li><i class="fa-solid fa-check"></i> Harga Jujur & Kompetitif</li>
+                    <li><i class="fa-solid fa-check"></i> Layanan Pesan Antar Cepat</li>
+                </ul>
+            </div>
+            <div class="about-stats">
+                <div class="stat-box">
+                    <h3>10+</h3>
+                    <p>Tahun Pengalaman</p>
+                </div>
+                <div class="stat-box">
+                    <h3>5000+</h3>
+                    <p>Pelanggan Setia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contact" class="container py">
+        <div class="section-title">
+            <h2>Lokasi & Kontak Kami</h2>
+            <p>Kunjungi toko fisik kami atau hubungi melalui WhatsApp</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info-box">
+                <h3>Informasi Toko</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Jl. Merdeka No. 45, RT 02/RW 05, Kota Baru</p>
+                <p><i class="fa-solid fa-clock"></i> Buka Setiap Hari: 07.00 - 21.00 WIB</p>
+                <p><i class="fa-solid fa-phone"></i> 0812-3456-7890 (WhatsApp)</p>
+                <a href="https://wa.me/6281234567890?text=Halo%20Toko%20Sembako%20Berkah,%20saya%20ingin%20tanya%20lokasi/toko." class="btn btn-whatsapp full-width" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Hubungi via WhatsApp
+                </a>
+            </div>
+            <div class="map-box">
+                <!-- Menggunakan embed maps ilustratif atau placeholder visual profesional -->
+                <div class="map-placeholder">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <p>Jl. Merdeka No. 45, Kota Baru</p>
+                    <span>(Klik tombol di samping untuk rute Google Maps)</span>
+                    <a href="https://maps.google.com" target="_blank" class="btn btn-primary" style="margin-top: 15px; display: inline-block;">Buka Google Maps</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Toko%20Sembako%20Berkah,%20saya%20mau%20pesan%20sembako." class="floating-wa" target="_blank" title="Chat WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2023 Toko Sembako Berkah. Hak Cipta Dilindungi.</p>
+            <p>Dibuat dengan <i class="fa-solid fa-heart" style="color: #e74c3c;"></i> untuk Kemudahan Belanja Anda.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
