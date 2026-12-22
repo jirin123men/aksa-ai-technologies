@@ -38,28 +38,38 @@ document.addEventListener('DOMContentLoaded', () => {
     // Interval to generate items
     setInterval(createFloatingItem, 600);
 
-    // --- Music Control Logic (No Autoplay) ---
-    const music = document.getElementById('bgMusic');
-    const musicControl = document.getElementById('musicControl');
-    const musicText = document.getElementById('musicText');
-    let isPlaying = false;
+    // --- YouTube Music Player Logic (No Autoplay) ---
+    let player;
+    window.onYouTubeIframeAPIReady = function() {
+        player = new YT.Player('youtubePlayerContainer', {
+            height: '0',
+            width: '0',
+            videoId: '2EHy7rafNgY',
+            playerVars: {
+                'autoplay': 0,
+                'controls': 0,
+                'loop': 1,
+                'playlist': '2EHy7rafNgY'
+            }
+        });
+    };
 
-    musicControl.addEventListener('click', () => {
-        if (!isPlaying) {
-            music.play().then(() => {
-                isPlaying = true;
-                musicControl.classList.add('playing');
-                musicText.textContent = 'Jeda Musik';
-                musicControl.querySelector('i').className = 'fa-solid fa-pause';
-            }).catch(e => {
-                console.log('Audio playback prevented:', e);
-            });
-        } else {
-            music.pause();
-            isPlaying = false;
-            musicControl.classList.remove('playing');
-            musicText.textContent = 'Putar Musik';
-            musicControl.querySelector('i').className = 'fa-solid fa-music';
+    const playMusicBtn = document.getElementById('playMusicBtn');
+    const pauseMusicBtn = document.getElementById('pauseMusicBtn');
+
+    playMusicBtn.addEventListener('click', () => {
+        if (player && typeof player.playVideo === 'function') {
+            player.playVideo();
+            playMusicBtn.style.display = 'none';
+            pauseMusicBtn.style.display = 'flex';
+        }
+    });
+
+    pauseMusicBtn.addEventListener('click', () => {
+        if (player && typeof player.pauseVideo === 'function') {
+            player.pauseVideo();
+            pauseMusicBtn.style.display = 'none';
+            playMusicBtn.style.display = 'flex';
         }
     });
 

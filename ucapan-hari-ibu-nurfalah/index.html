@@ -12,16 +12,19 @@
     <!-- Floating Hearts & Petals Container -->
     <div class="animation-container" id="animationContainer"></div>
 
-    <!-- Background Audio -->
-    <audio id="bgMusic" loop>
-        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-sensations-491.mp3" type="audio/mpeg">
-        Browser Anda tidak mendukung elemen audio.
-    </audio>
+    <!-- YouTube Background Audio iframe (Hidden) -->
+    <div id="youtubePlayerContainer" style="display:none;"></div>
 
-    <!-- Music Control Floating Button -->
-    <div class="music-control" id="musicControl">
-        <i class="fa-solid fa-music"></i>
-        <span id="musicText">Putar Musik</span>
+    <!-- Music Control Floating Buttons -->
+    <div class="music-control-group" id="musicControlGroup">
+        <button class="music-btn" id="playMusicBtn">
+            <i class="fa-solid fa-play"></i>
+            <span>Putar Musik</span>
+        </button>
+        <button class="music-btn" id="pauseMusicBtn" style="display: none;">
+            <i class="fa-solid fa-pause"></i>
+            <span>Jeda Musik</span>
+        </button>
     </div>
 
     <!-- Main Container -->
@@ -76,6 +79,8 @@
         </footer>
     </div>
 
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
     <script src="script.js"></script>
 </body>
 </html>
