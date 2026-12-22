@@ -1,0 +1,323 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #fff0f3 0%, #ffe3e8 50%, #fce4ec 100%);
+    --primary-color: #d81b60;
+    --rose-gold: #b76e79;
+    --rose-gold-light: #e0a9b0;
+    --text-color: #4a3b3c;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --shadow: 0 10px 30px rgba(183, 110, 121, 0.15);
+    --border-rose: 1px solid rgba(183, 110, 121, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Animation Container Background */
+.animation-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating-item {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Music Floating Control */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.9);
+    border: var(--border-rose);
+    padding: 10px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--rose-gold);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.music-control:hover {
+    background: var(--rose-gold);
+    color: #fff;
+}
+
+/* Wrapper */
+.wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 60px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.badge {
+    background: rgba(183, 110, 121, 0.15);
+    color: var(--rose-gold);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: var(--border-rose);
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(216, 27, 96, 0.1);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--rose-gold);
+    font-weight: 300;
+    max-width: 500px;
+}
+
+.scroll-down {
+    margin-top: 20px;
+    color: var(--rose-gold);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Card Common Styles */
+.card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    border: var(--border-rose);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* Letter Section */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(183, 110, 121, 0.2);
+    padding-bottom: 15px;
+}
+
+.card-header i {
+    font-size: 1.8rem;
+    color: var(--rose-gold);
+}
+
+.card-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
+
+.letter-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+.signature {
+    margin-top: 15px;
+    font-style: italic;
+    color: var(--rose-gold);
+}
+
+/* Surprise Section */
+.surprise-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.surprise-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.surprise-card p {
+    color: var(--rose-gold);
+    font-size: 1rem;
+}
+
+.btn-surprise {
+    background: linear-gradient(135deg, var(--rose-gold), var(--primary-color));
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(216, 27, 96, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-surprise:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(216, 27, 96, 0.4);
+}
+
+.hidden-message {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.6s ease-in-out;
+    width: 100%;
+    margin-top: 10px;
+    background: rgba(255, 240, 243, 0.7);
+    border-radius: 16px;
+    padding: 0 20px;
+    border: 1px dashed var(--rose-gold);
+}
+
+.hidden-message.show {
+    max-height: 400px;
+    opacity: 1;
+    padding: 30px 20px;
+}
+
+.heart-icon-pulse {
+    font-size: 2rem;
+    color: var(--primary-color);
+    animation: pulseHeart 1.2s infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes pulseHeart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+.hidden-message h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    font-style: italic;
+}
+
+.hidden-message p {
+    font-size: 0.95rem;
+    color: var(--rose-gold);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--rose-gold);
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-top: var(--border-rose);
+    margin-top: 20px;
+}
+
+.aksa-credit {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive Design for Android and Desktop */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .wrapper {
+        padding: 20px 15px;
+        gap: 30px;
+    }
+
+    .card {
+        padding: 25px 20px;
+    }
+
+    .music-control {
+        top: 15px;
+        right: 15px;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+}
